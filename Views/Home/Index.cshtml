@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Главная страница";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Добро пожаловать в управление складом</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="list-group">
+                <a href="@Url.Action("Index", "Resource")" class="list-group-item list-group-item-action">
+                    Ресурсы
+                </a>
+                <a href="@Url.Action("Index", "Unit")" class="list-group-item list-group-item-action">
+                    Единицы измерения
+                </a>
+                <a href="@Url.Action("Index", "DocumentReceipt")" class="list-group-item list-group-item-action">
+                    Поступления
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>

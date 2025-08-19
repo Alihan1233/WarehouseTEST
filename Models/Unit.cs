@@ -1,0 +1,12 @@
+﻿namespace WarehouseApp.Models
+{
+    public class Unit
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = null!;
+        public bool IsArchived { get; set; }
+
+        public ICollection<ReceiptResource> ReceiptResources { get; set; } = new List<ReceiptResource>();
+    }
+
+}

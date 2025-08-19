@@ -1,0 +1,47 @@
+﻿@model List<WarehouseApp.Models.DocumentReceipt>
+
+@{
+    ViewData["Title"] = "Список поступлений";
+}
+
+<h2>Список документов поступления</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Создать новый</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Номер</th>
+            <th>Дата</th>
+            <th>Ресурсы</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var receipt in Model)
+        {
+            <tr>
+                <td>@receipt.Number</td>
+                <td>@receipt.Date.ToShortDateString()</td>
+                <td>
+                    @if (receipt.ReceiptResources != null && receipt.ReceiptResources.Any())
+                    {
+                        <ul>
+                            @foreach (var rr in receipt.ReceiptResources)
+                            {
+                                <li>
+                                    @rr.Resource?.Name (@rr.Quantity @rr.Unit?.Name)
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <i>Нет ресурсов</i>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

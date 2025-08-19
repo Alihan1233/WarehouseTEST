@@ -1,0 +1,12 @@
+﻿@model WarehouseApp.Models.Unit
+
+<h2>@(Model.Id == 0 ? "Создать" : "Редактировать") единицу</h2>
+
+<form asp-action="@(Model.Id == 0 ? "Create" : "Edit")" method="post">
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger" />
+    </div>
+    <button type="submit" class="btn btn-success">Сохранить</button>
+</form>

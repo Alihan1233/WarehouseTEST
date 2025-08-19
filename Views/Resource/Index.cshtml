@@ -1,0 +1,31 @@
+﻿@model IEnumerable<WarehouseApp.Models.Resource>
+
+<h2>Ресурсы</h2>
+
+<a asp-action="Create" class="btn btn-primary">Создать новый ресурс</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Наименование</th>
+            <th>Состояние</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var resource in Model)
+        {
+            <tr>
+                <td>@resource.Name</td>
+                <td>@(resource.IsArchived ? "В архиве" : "Активная")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@resource.Id" class="btn btn-sm btn-warning">Редактировать</a> |
+                    @if (!resource.IsArchived)
+                    {
+                        <a asp-action="Archive" asp-route-id="@resource.Id" class="btn btn-sm btn-danger">Архивировать</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
